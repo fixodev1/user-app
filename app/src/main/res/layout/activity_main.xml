@@ -3,89 +3,22 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@drawable/bg_gradient">
+    android:background="#0A0A0F"
+    android:gravity="center">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:paddingHorizontal="16dp">
-
-        <ImageView
-            android:layout_width="34dp"
-            android:layout_height="34dp"
-            android:src="@drawable/ic_wormgpt"/>
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:layout_marginStart="10dp">
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="WormGPT"
-                android:textColor="#FFFFFF"
-                android:textSize="17sp"
-                android:textStyle="bold"/>
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="AI ASSISTANT"
-                android:textColor="#FF4569"
-                android:textSize="9sp"
-                android:letterSpacing="0.2"/>
-        </LinearLayout>
-    </LinearLayout>
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/chatRecycler"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:paddingHorizontal="10dp"/>
-
-    <LinearLayout
-        android:id="@+id/typingIndicator"
+    <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:padding="10dp"
-        android:visibility="gone">
-        <View android:layout_width="8dp" android:layout_height="8dp" android:background="@drawable/typing_dot" android:layout_marginEnd="4dp"/>
-        <View android:layout_width="8dp" android:layout_height="8dp" android:background="@drawable/typing_dot" android:layout_marginEnd="4dp"/>
-        <View android:layout_width="8dp" android:layout_height="8dp" android:background="@drawable/typing_dot"/>
-    </LinearLayout>
+        android:text="WormGPT"
+        android:textColor="#FFFFFF"
+        android:textSize="30sp"
+        android:textStyle="bold"/>
 
-    <LinearLayout
-        android:layout_width="match_parent"
+    <TextView
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:padding="12dp"
-        android:gravity="center_vertical">
-
-        <EditText
-            android:id="@+id/inputBox"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:hint="Message WormGPT..."
-            android:textColorHint="#80FFFFFF"
-            android:textColor="#FFFFFF"
-            android:background="@drawable/glass_input"
-            android:paddingHorizontal="18dp"
-            android:paddingVertical="12dp"
-            android:singleLine="true"/>
-
-        <ImageButton
-            android:id="@+id/sendBtn"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:layout_marginStart="8dp"
-            android:background="@drawable/glass_btn"
-            android:src="@android:drawable/ic_menu_send"
-            android:tint="#FFFFFF"/>
-    </LinearLayout>
+        android:text="If you see this, MainActivity works!"
+        android:textColor="#FF4569"
+        android:textSize="14sp"
+        android:layout_marginTop="12dp"/>
 </LinearLayout>
