@@ -21,8 +21,6 @@ class ChatAdapter : RecyclerView.Adapter<ChatAdapter.VH>() {
         }
     }
 
-    fun all(): List<ChatMessage> = items
-
     override fun getItemViewType(position: Int): Int = if (items[position].user) 0 else 1
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
