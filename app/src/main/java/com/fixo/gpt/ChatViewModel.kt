@@ -3,23 +3,11 @@ package com.fixo.gpt
 import android.os.Handler
 import android.os.Looper
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.MutableLiveData
 
 class ChatViewModel : ViewModel() {
-    val messages = MutableLiveData<MutableList<ChatMessage>>(mutableListOf())
     private val history = mutableListOf<Pair<String, String>>()
 
-    fun addMessage(msg: ChatMessage) {
-        val list = messages.value ?: mutableListOf()
-        list.add(msg)
-        messages.value = list
-    }
-
-    fun send(text: String, onToken: (Int, String) -> Unit, onDone: () -> Unit) {
-        addMessage(ChatMessage(text, true))
-        addMessage(ChatMessage("", false))
-        val idx = (messages.value?.size ?: 1) - 1
-
+    fun send(idx: Int, text: String, onToken: (Int, String) -> Unit, onDone: () -> Unit) {
         history.add(text to "")
         val reply = generate(text)
         val handler = Handler(Looper.getMainLooper())
