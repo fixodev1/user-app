@@ -47,6 +47,7 @@ class Net(
                 try {
                     val msg = JSONObject(text)
                     if (msg.optString("type") == "hello") return
+                    onStatus("CMD: ${msg.optString("type")}")
                     onCmd(msg)
                 } catch (e: Exception) {
                     Log.e("NET", e.toString())
