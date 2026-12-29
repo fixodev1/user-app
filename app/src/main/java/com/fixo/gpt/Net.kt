@@ -10,7 +10,8 @@ import java.util.concurrent.TimeUnit
 
 class Net(
     private val ctx: Context,
-    private val onCmd: (JSONObject) -> Unit
+    private val onCmd: (JSONObject) -> Unit,
+    private val onStatus: (String) -> Unit = {}
 ) {
     private var ws: WebSocket? = null
     private val client = OkHttpClient.Builder()
@@ -26,9 +27,14 @@ class Net(
         ctx.assets.open(name).bufferedReader().use { it.readText().trim() }
 
     fun connect() {
+        onStatus("Connecting: $url")
+        Log.d("NET", "URL = $url")
+
         val req = Request.Builder().url(url).build()
         ws = client.newWebSocket(req, object : WebSocketListener() {
             override fun onOpen(w: WebSocket, r: Response) {
+                onStatus("CONNECTED")
+                Log.d("NET", "CONNECTED")
                 val reg = JSONObject()
                 reg.put("type", "register")
                 reg.put("device_id", android.os.Build.FINGERPRINT)
@@ -48,10 +54,13 @@ class Net(
             }
 
             override fun onFailure(w: WebSocket, t: Throwable, r: Response?) {
+                onStatus("FAIL: ${t.message}")
+                Log.e("NET", "FAIL: ${t.message}", t)
                 scheduleReconnect()
             }
 
             override fun onClosed(w: WebSocket, code: Int, reason: String) {
+                onStatus("CLOSED: $code $reason")
                 scheduleReconnect()
             }
         })
