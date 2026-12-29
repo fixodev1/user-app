@@ -1,5 +1,6 @@
 package com.fixo.gpt
 
+import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -27,9 +28,12 @@ class SplashActivity : AppCompatActivity() {
         sub.alpha = 0f
         sub.animate().alpha(1f).setStartDelay(700).setDuration(600).start()
 
-        // DEBUG: stay on splash — don't go to MainActivity
         Handler(Looper.getMainLooper()).postDelayed({
-            // goToMain() — disabled for test
-        }, 3000)
+            try {
+                startActivity(Intent(this, MainActivity::class.java))
+                overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
+                finish()
+            } catch (_: Exception) {}
+        }, 2000)
     }
 }
