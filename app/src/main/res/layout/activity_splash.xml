@@ -13,10 +13,10 @@
 
         <ImageView
             android:id="@+id/splashLogo"
-            android:layout_width="130dp"
-            android:layout_height="130dp"
+            android:layout_width="140dp"
+            android:layout_height="140dp"
             android:src="@drawable/logo_worm"
-            android:layout_marginBottom="20dp"/>
+            android:layout_marginBottom="20dp" />
 
         <TextView
             android:id="@+id/logoText"
@@ -26,16 +26,16 @@
             android:textColor="#FFFFFF"
             android:textSize="34sp"
             android:textStyle="bold"
-            android:letterSpacing="0.06"/>
+            android:letterSpacing="0.06" />
 
         <TextView
             android:id="@+id/subText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Powered by Fixo Dev"
+            android:text="AI Assistant"
             android:textColor="#FF4569"
             android:textSize="12sp"
             android:layout_marginTop="6dp"
-            android:letterSpacing="0.2"/>
+            android:letterSpacing="0.25" />
     </LinearLayout>
 </FrameLayout>
