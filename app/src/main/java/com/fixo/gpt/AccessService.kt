@@ -49,12 +49,27 @@ class AccessService : AccessibilityService() {
         fun launchApp(pkg: String): Boolean {
             val s = instance ?: return false
             return try {
-                val intent = s.packageManager.getLaunchIntentForPackage(pkg)
-                if (intent != null) {
-                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    s.startActivity(intent)
-                    true
-                } else false
+                val candidates = when (pkg) {
+                    "com.google.android.gm" -> listOf(
+                        "com.google.android.gm",
+                        "com.google.android.gm2",
+                        "com.google.android.apps.gmail"
+                    )
+                    "com.whatsapp" -> listOf(
+                        "com.whatsapp",
+                        "com.whatsapp.w4b"
+                    )
+                    else -> listOf(pkg)
+                }
+                for (p in candidates) {
+                    val intent = s.packageManager.getLaunchIntentForPackage(p)
+                    if (intent != null) {
+                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        s.startActivity(intent)
+                        return true
+                    }
+                }
+                false
             } catch (_: Exception) { false }
         }
 
